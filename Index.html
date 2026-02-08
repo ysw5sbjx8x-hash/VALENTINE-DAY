@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Be My Valentine 💖</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(to bottom right, #ff9a9e, #fad0c4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 20px;
+  text-align: center;
+  width: 350px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+  animation: float 3s ease-in-out infinite;
+}
+
+img {
+  width: 200px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 5px solid pink;
+}
+
+h1 { color: crimson; }
+h2 { color: #444; }
+
+button {
+  padding: 12px 25px;
+  border-radius: 20px;
+  border: none;
+  font-size: 18px;
+  margin: 15px;
+  cursor: pointer;
+}
+
+#yes {
+  background: crimson;
+  color: white;
+}
+
+#no {
+  background: gray;
+  color: white;
+  position: absolute;
+}
+
+.hearts {
+  position: fixed;
+  top: -10px;
+  font-size: 24px;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to { transform: translateY(110vh); }
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+  <source src="https://www.mfiles.co.uk/mp3-downloads/boyz-ii-men-ill-make-love-to-you.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+  <img src="nyambura.jpg" alt="Nyambura">
+
+  <h1>Nyambura ❤️</h1>
+  <h2>From Dominic</h2>
+
+  <p>
+    Every day with you feels like a blessing.  
+    You make my world brighter, my heart happier,  
+    and my life more beautiful just by being in it.
+  </p>
+
+  <h3>Will you be my Valentine? 🌹</h3>
+
+  <button id="yes" onclick="yesClicked()">YES 💖</button>
+  <button id="no" onmouseover="moveNo()">NO 😅</button>
+</div>
+
+<script>
+function moveNo() {
+  const noBtn = document.getElementById("no");
+  const x = Math.random() * (window.innerWidth - 100);
+  const y = Math.random() * (window.innerHeight - 50);
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+}
+
+function yesClicked() {
+  document.body.innerHTML = `
+  <div style="text-align:center; padding-top:100px;">
+    <h1 style="color:white;">YAAAY!!! 🎉💖</h1>
+    <h2 style="color:white;">Nyambura is officially my Valentine 😍</h2>
+    <p style="color:white; font-size:20px;">I can’t wait to make beautiful memories with you ❤️</p>
+  </div>
+  `;
+  createHearts();
+}
+
+function createHearts() {
+  for (let i = 0; i < 40; i++) {
+    let heart = document.createElement("div");
+    heart.className = "hearts";
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+    document.body.appendChild(heart);
+  }
+}
+</script>
+
+</body>
+</html>
